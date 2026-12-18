@@ -1,0 +1,52 @@
+========================================================================
+1. NGÂN SÁCH NĂNG LƯỢNG - NÚT CẢM BIẾN IAQ LORAWAN TRONG TÒA NHÀ
+========================================================================
+PV (20 cm^2 @ 500 lux): P_PV = 340.0 uW, P_in (eta=80%) = 272.0 uW
+Năng lượng thu: 9.79 J/ngày làm việc, 48.96 J/tuần (TB = 80.95 uW)
+Năng lượng mỗi gói (T=300s): E_sense=0.210 mJ, E_tx=5.040 mJ, E_rx=0.414 mJ, E_sleep=2.249 mJ
+Tổng E_pkt = 7.913 mJ => P_load_avg = 26.38 uW (I_avg = 8.79 uA @ 3V)
+Công suất rút từ lưu trữ (eta_buck=88%): P_stor = 29.97 uW
+Tiêu thụ ngày = 2.59 J/ngày, tuần = 18.13 J/tuần
+Biên ENO tuần = E_thu / E_tải = 2.70x (>= 1 => ĐẠT ENO)
+Tự chủ 62h cuối tuần: E_weekend = 6.69 J; dự phòng 30% => E_req = 8.70 J (2.42 mWh)
+Xung dòng đỉnh TX: I_peak = 28.0 mA trong 60 ms (Q_tx = 1.68 mC)
+
+Đã xuất /home/duc/Workspace/master/thu-hoach-nang-luong/bao-cao-de-tai-2/slides/figures/fig1_ragone.pdf
+========================================================================
+2. KẾT QUẢ MÔ PHỎNG TỰ XẢ (72 GIỜ)
+========================================================================
+Siêu tụ EDLC 1F điển hình (Zubieta-Bonert, Rp=1.2MΩ): V(72h)/V0 = 69.3% (năng lượng còn 48.0%)
+  - Dòng rò đo (max spec Eaton HV): t=1h: 29.2 uA -> t=72h: 10.0 uA
+  - Dòng rò đo (điển hình 1F):      t=1h: 21.4 uA -> t=72h: 2.3 uA
+Siêu tụ rò thấp 0.1F (CAP-XX): I_leak(72h) = 0.80 uA
+Pin Li-ion LIR2032 (4%/tháng): I_leak ~ 2.50 uA
+Pin màng mỏng LiPON EFL700A39 (3%/năm): I_leak ~ 2.40 nA (0.0024 uA)
+
+Đã xuất /home/duc/Workspace/master/thu-hoach-nang-luong/bao-cao-de-tai-2/slides/figures/fig2_self_discharge.pdf
+Đã xuất /home/duc/Workspace/master/thu-hoach-nang-luong/bao-cao-de-tai-2/slides/figures/fig3_aging_lifecycle.pdf
+========================================================================
+3. KIỂM TRA TUỔI THỌ LỊCH TẠI 30°C
+========================================================================
+EDLC @ 30°C, 2.7 V: 1.9 năm | @ 2.5 V: 7.7 năm | @ 2.3 V: 31.0 năm
+Li-ion NMC @ 30°C, SoC 90%: 4.4 năm
+
+========================================================================
+4. KẾT QUẢ MÔ PHỎNG VẬN HÀNH 7 NGÀY (62 GIỜ TỐI CUỐI TUẦN)
+========================================================================
+Siêu tụ EDLC 1 F (I_leak=10uA): V_min = 0.61 V -> BROWN-OUT tại t=153.4 h
+Siêu tụ EDLC 1.8 F (I_leak=3.0uA): V_min = 3.58 V (SoC min cuối tuần = 46.5%)
+Hệ Lai (2x EFL700A39 1.4mAh + CAP-XX 100mF): SoC min cuối tuần = 61.2% (DoD cuối tuần = 38.8%)
+Pin LTO vi mô (SLB08115L140 14mAh): SoC min cuối tuần = 94.2% (DoD cuối tuần = 5.8%)
+
+Đã xuất /home/duc/Workspace/master/thu-hoach-nang-luong/bao-cao-de-tai-2/slides/figures/fig4_weekly_eno_sim.pdf
+========================================================================
+5. KẾT QUẢ MÔ PHỎNG QUÁ ĐỘ XUNG PHÁT LORA TX (28 mA, 60 ms)
+========================================================================
+Pin màng mỏng đơn lẻ (R=100 Ω): V_min = 1.10 V (ΔV = 2800 mV) -> BROWN-OUT!
+Siêu tụ coin Eaton KR (ESR=30 Ω): V_min = 2.46 V (ΔV = 842 mV) -> Nguy hiểm!
+Kiến trúc Lai (EFL700A39 + CAP-XX 100 mF, 0.1 Ω): V_min = 3.880 V (ΔV = 19.5 mV)
+  - Dòng đỉnh rút từ tụ đệm: 27.97 mA (99.9%)
+  - Dòng đỉnh rút từ pin màng mỏng: 0.20 mA (giảm >140 lần, nằm sâu dưới ngưỡng 10 mA!)
+Pin LTO Nichicon SLB08115L140 (ESR=0.5 Ω): V_min = 2.386 V (ΔV = 14.0 mV)
+
+Đã xuất /home/duc/Workspace/master/thu-hoach-nang-luong/bao-cao-de-tai-2/slides/figures/fig5_tx_burst_transient.pdf
