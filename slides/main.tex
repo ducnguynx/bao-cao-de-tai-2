@@ -99,7 +99,7 @@
   colframe=#1,
   coltitle=white,
   fonttitle=\bfseries\scriptsize,
-  title=#2,
+  title={#2},
   boxrule=0.6pt,
   arc=2pt,
   left=2.2mm, right=2.2mm, top=1.2mm, bottom=1.2mm,
@@ -138,34 +138,27 @@
 % ==============================================================================
 \begin{frame}[plain]
 \begin{tikzpicture}[remember picture,overlay]
-  % Nền chính Navy đậm + dải nhấn bên trái
   \fill[HustNavy] (current page.north west) rectangle (current page.south east);
   \fill[HustTeal] (current page.north west) rectangle ([xshift=4.5mm]current page.south west);
-  % Trang trí hình học tinh tế góc phải
   \fill[HustTeal, opacity=0.14] ([xshift=-48mm, yshift=0mm]current page.north east) -- (current page.north east) -- ([yshift=-52mm]current page.north east) -- cycle;
   \fill[HustCrimson, opacity=0.85] ([xshift=4.5mm, yshift=-14mm]current page.north west) rectangle ([xshift=34mm, yshift=-15.3mm]current page.north west);
 
-  % Nhãn học phần
   \node[anchor=west, text=white!85!HustTeal, font=\footnotesize\bfseries]
     at ([xshift=12mm, yshift=-10.5mm]current page.north west)
     {EE6448 · THU HOẠCH NĂNG LƯỢNG VÀ BIẾN ĐỔI \quad|\quad ĐỀ TÀI 2 (CHƯƠNG 2)};
 
-  % Tiêu đề chính
   \node[anchor=west, text=white, font=\LARGE\bfseries, text width=132mm, align=left]
-    at ([xshift=12mm, yshift=-31mm]current page.north west)
+    at ([xshift=12mm, yshift=-30mm]current page.north west)
     {Thiết bị lưu trữ cho hệ thu hoạch năng lượng};
 
-  % Tiêu đề phụ
   \node[anchor=west, text=white!88!cyan, font=\normalsize, text width=132mm, align=left]
-    at ([xshift=12mm, yshift=-47mm]current page.north west)
+    at ([xshift=12mm, yshift=-45.5mm]current page.north west)
     {Pin màng mỏng · Li-ion · Siêu tụ · Pin nhiên liệu\\[1.2mm]
      Mô hình tự xả, tuổi thọ chu kỳ \& thiết kế chọn lưu trữ cho tải cụ thể};
 
-  % Đường kẻ ngang mảnh
   \draw[white, opacity=0.25, line width=0.6pt]
     ([xshift=12mm, yshift=-54mm]current page.north west) -- ([xshift=-14mm, yshift=-54mm]current page.north east);
 
-  % Thông tin học viên & giảng viên
   \node[anchor=north west, text=white!92, font=\footnotesize, align=left]
     at ([xshift=12mm, yshift=-56.5mm]current page.north west)
     {\textbf{Nhóm 7:} Nguyễn Anh Đức (20252375M) · Trần Ái Quốc (20261008M)\\[1.5mm]
@@ -173,7 +166,6 @@
      \textbf{Đơn vị:} Trường Điện -- Điện tử (SEEE)\\
      \phantom{\textbf{Đơn vị:} }Đại học Bách khoa Hà Nội (HUST)};
 
-  % Pill nhỏ góc dưới phải: CĐR & Tài liệu gốc
   \node[anchor=south east, fill=white!10!HustNavy, draw=HustTeal!70, rounded corners=2pt,
         inner sep=5pt, text=white!85, font=\scriptsize, align=right]
     at ([xshift=-10mm, yshift=6.5mm]current page.south east)
@@ -184,47 +176,9 @@
 \end{frame}
 
 % ==============================================================================
-% SLIDE 2: LỘ TRÌNH TRÌNH BÀY
-% ==============================================================================
-\begin{frame}{Nội dung trình bày}{Tổng quan · 5 phần · ~15 phút}
-\vspace{1mm}
-\begin{columns}[T,onlytextwidth]
-  \column{0.48\textwidth}
-  \begin{accentcard}[HustNavy]{SoftBlue}
-    \textbf{\color{HustNavy}01 · Vai trò lưu trữ \& Định vị Ragone}\\
-    \footnotesize Vì sao bộ thu hoạch cần phần tử đệm? Ràng buộc ENO mở rộng và biểu đồ Ragone định lượng.
-  \end{accentcard}
-  \begin{accentcard}[HustTeal]{SoftTeal}
-    \textbf{\color{HustTeal}02 · Bốn công nghệ lưu trữ cốt lõi}\\
-    \footnotesize Cấu tạo, nguyên lý, thông số thương mại: Pin màng mỏng LiPON, Li-ion (NMC/LFP/LTO), Siêu tụ (EDLC/LIC), Pin nhiên liệu vi mô.
-  \end{accentcard}
-  \begin{accentcard}[HustPurple]{LightBg}
-    \textbf{\color{HustPurple}03 · Mô hình tự xả \& phân bố lại điện tích}\\
-    \footnotesize Mạch 3 nhánh Zubieta--Bonert, cơ chế Ricketts--Ton-That ($\sqrt{t}$, $\ln t$), mô phỏng 72\,h và tác động lên ENO.
-  \end{accentcard}
-
-  \column{0.48\textwidth}
-  \begin{accentcard}[HustAmber]{SoftAmber}
-    \textbf{\color{HustAmber}04 · Mô hình tuổi thọ chu kỳ \& lão hóa lịch}\\
-    \footnotesize Đường cong Wöhler theo DoD, lớp SEI ($t^{0.5}$), quy tắc Arrhenius--Eyring ($+10^\circ$C / $+0{,}1$\,V) cho siêu tụ.
-  \end{accentcard}
-  \begin{accentcard}[HustCrimson]{SoftRed}
-    \textbf{\color{HustCrimson}05 · Thiết kế chọn lưu trữ cho tải cụ thể}\\
-    \footnotesize Bài toán nút cảm biến IAQ LoRaWAN (PV trong nhà, 62\,h tối cuối tuần, xung TX 28\,mA), mô phỏng 7 ngày \& quá độ ESR, ma trận quyết định.
-  \end{accentcard}
-
-  \vspace{2mm}
-  \begin{tcolorbox}[colback=HustNavy, colframe=HustNavy, arc=2pt, left=3mm, right=3mm, top=1.8mm, bottom=1.8mm]
-    \footnotesize\color{white}\textbf{Mục tiêu cốt lõi:} Chứng minh bằng mô hình vật lý và mô phỏng số rằng lựa chọn lưu trữ phải cân bằng đồng thời \textbf{Năng lượng} (tự chủ), \textbf{Công suất đỉnh} (ESR), \textbf{Tự xả} (ENO) và \textbf{Tuổi thọ 10 năm}.
-  \end{tcolorbox}
-\end{columns}
-\end{frame}
-
-% ==============================================================================
-% SLIDE 3: VAI TRÒ CỦA LƯU TRỮ TRONG HỆ THU HOẠCH NĂNG LƯỢNG
+% SLIDE 2 (ND 1/15): VAI TRÒ CỦA LƯU TRỮ TRONG HỆ THU HOẠCH NĂNG LƯỢNG
 % ==============================================================================
 \begin{frame}{Vai trò của thiết bị lưu trữ trong hệ thu hoạch năng lượng}{Phần 1 · Tổng quan hệ thống}
-% Sơ đồ khối hệ thống vẽ bằng TikZ
 \begin{center}
 \begin{tikzpicture}[
   node distance=3.2mm,
@@ -277,9 +231,9 @@
 \end{frame}
 
 % ==============================================================================
-% SLIDE 4: BIỂU ĐỒ RAGONE ĐỊNH LƯỢNG
+% SLIDE 3 (ND 2/15): BIỂU ĐỒ RAGONE ĐỊNH LƯỢNG
 % ==============================================================================
-\begin{frame}{Định vị 4 công nghệ trên biểu đồ Ragone định lượng}{Phần 1 · So sánh Năng lượng riêng vs Công suất riêng}
+\begin{frame}{Định vị 4 công nghệ trên biểu đồ Ragone định lượng}{Phần 1 · Năng lượng riêng vs Công suất riêng}
 \begin{columns}[T,onlytextwidth]
   \column{0.62\textwidth}
   \centering
@@ -289,15 +243,15 @@
   \vspace{0.5mm}
   \begin{accentcard}[HustTeal]{SoftTeal}
     \scriptsize\textbf{\color{HustTeal}Vùng Công suất cao (trái trên):}\\
-    Siêu tụ EDLC ($10^3\text{--}10^4$\,W/kg) xả trong vài giây $\to$ lý tưởng cho xung RF, nhưng năng lượng riêng thấp ($1\text{--}10$\,Wh/kg).
+    Siêu tụ EDLC ($10^3\text{--}10^4$\,W/kg) xả xung vài giây rất khỏe, nhưng năng lượng riêng thấp ($1\text{--}10$\,Wh/kg).
   \end{accentcard}
   \begin{accentcard}[HustAmber]{SoftAmber}
     \scriptsize\textbf{\color{HustAmber}Vùng Cân bằng (giữa):}\\
-    Pin Li-ion NMC/LFP ($100\text{--}260$\,Wh/kg), LTO (công suất cao hơn), và Pin màng mỏng LiPON (nhỏ gọn, tự xả cực thấp).
+    Pin Li-ion NMC/LFP ($100\text{--}260$\,Wh/kg), biến thể LTO (công suất cao hơn) và Pin màng mỏng LiPON (nhỏ gọn, tự xả cực thấp).
   \end{accentcard}
   \begin{accentcard}[HustCrimson]{SoftRed}
     \scriptsize\textbf{\color{HustCrimson}Vùng Năng lượng cao (phải dưới):}\\
-    Pin nhiên liệu vi mô ($300\text{--}1500$\,Wh/kg) và bộ thu hoạch ($E \to \infty$) nhưng công suất riêng thấp.
+    Pin nhiên liệu vi mô ($300\text{--}1.500$\,Wh/kg) và bộ thu hoạch ($E \to \infty$) nhưng công suất riêng thấp.
   \end{accentcard}
   \vspace{0.5mm}
   {\tiny\color{HustSlate}\textit{Nguồn: Tổng hợp theo [A] Ch.\,10 Hình 10.1, Ch.\,13--14 và datasheet thương mại.}}
@@ -305,209 +259,120 @@
 \end{frame}
 
 % ==============================================================================
-% SLIDE 5: CÔNG NGHỆ 1 - PIN MÀNG MỎNG THỂ RẮN LiPON
+% SLIDE 4 (ND 3/15): PIN MÀNG MỎNG THỂ RẮN LiPON & PIN Li-ION (NMC/LFP/LTO)
 % ==============================================================================
-\begin{frame}{Công nghệ 1: Pin màng mỏng thể rắn (Thin-Film LiPON)}{Phần 2 · Nguyên lý, cấu tạo và thông số}
+\begin{frame}{Nhóm pin Lithium: Pin màng mỏng LiPON \& Li-ion (NMC/LFP/LTO)}{Phần 2 · Công nghệ 1 \& 2}
 \begin{columns}[T,onlytextwidth]
-  \column{0.47\textwidth}
-  \textbf{\footnotesize Cấu trúc mặt cắt ngang (ORNL / Dudney, [A] Ch.\,13--14)}
-  \vspace{1.5mm}
-  \begin{center}
-  \begin{tikzpicture}[scale=0.88, every node/.style={font=\scriptsize}]
-    % Các lớp màng mỏng từ dưới lên
-    \fill[HustSlate!25] (0,0) rectangle (6.2,0.75);
-    \draw[HustNavy] (0,0) rectangle (6.2,0.75);
-    \node at (3.1,0.37) {\textbf{Đế} (Si, gốm $\text{Al}_2\text{O}_3$ hoặc mica dẻo)};
+  % Cột trái: Pin màng mỏng LiPON
+  \column{0.48\textwidth}
+  \begin{infobox}[HustPurple]{1. Pin màng mỏng thể rắn LiPON ([A] Ch.\,13--14, Dudney)}
+    \begin{center}
+    \begin{tikzpicture}[scale=0.67, every node/.style={font=\tiny}]
+      \fill[HustSlate!25] (0,0) rectangle (6.2,0.65);
+      \draw[HustNavy] (0,0) rectangle (6.2,0.65);
+      \node at (3.1,0.32) {\textbf{Đế} (Si / gốm $\text{Al}_2\text{O}_3$ / mica dẻo)};
 
-    \fill[HustAmber!45] (0.2,0.75) rectangle (2.6,1.15);
-    \fill[HustAmber!45] (3.6,0.75) rectangle (6.0,1.15);
-    \draw[HustNavy] (0.2,0.75) rectangle (2.6,1.15);
-    \draw[HustNavy] (3.6,0.75) rectangle (6.0,1.15);
-    \node[font=\tiny\bfseries] at (1.4,0.95) {Cực gom (+)};
-    \node[font=\tiny\bfseries] at (4.8,0.95) {Cực gom (--)};
+      \fill[HustAmber!45] (0.2,0.65) rectangle (2.5,0.98);
+      \fill[HustAmber!45] (3.7,0.65) rectangle (6.0,0.98);
+      \draw[HustNavy] (0.2,0.65) rectangle (2.5,0.98);
+      \draw[HustNavy] (3.7,0.65) rectangle (6.0,0.98);
+      \node at (1.35,0.81) {Cực gom (+)};
+      \node at (4.85,0.81) {Cực gom (--)};
 
-    \fill[HustTeal!35] (0.4,1.15) rectangle (3.5,2.0);
-    \draw[HustNavy] (0.4,1.15) rectangle (3.5,2.0);
-    \node[align=center] at (1.95,1.58) {\textbf{Cathode $\text{LiCoO}_2$}\\{\tiny ($2\text{--}5\,\mu\text{m}$)}};
+      \fill[HustTeal!35] (0.4,0.98) rectangle (3.9,1.64);
+      \draw[HustNavy] (0.4,0.98) rectangle (3.9,1.64);
+      \node[align=center] at (2.15,1.31) {\textbf{Cathode $\text{LiCoO}_2$}\\[-0.5mm]($2\text{--}5\,\mu\text{m}$)};
 
-    \fill[HustPurple!28] (0.4,2.0) rectangle (4.7,2.65);
-    \draw[HustPurple, thick] (0.4,2.0) rectangle (4.7,2.65);
-    \node[align=center, text=HustPurple] at (2.55,2.32) {\textbf{Điện phân rắn LiPON} {\tiny ($1\text{--}2\,\mu\text{m}$)}};
+      \fill[HustPurple!28] (0.4,1.64) rectangle (5.1,2.14);
+      \draw[HustPurple, thick] (0.4,1.64) rectangle (5.1,2.14);
+      \node[text=HustPurple] at (2.75,1.89) {\textbf{Điện phân rắn LiPON} ($1\text{--}2\,\mu\text{m}$)};
 
-    \fill[HustCrimson!30] (1.7,2.65) rectangle (5.6,3.3);
-    \draw[HustCrimson] (1.7,2.65) rectangle (5.6,3.3);
-    \node[align=center] at (3.65,2.97) {\textbf{Anode Li kim loại} {\tiny ($1\text{--}3\,\mu\text{m}$)}};
+      \fill[HustCrimson!30] (1.6,2.14) rectangle (5.7,2.64);
+      \draw[HustCrimson] (1.6,2.14) rectangle (5.7,2.64);
+      \node at (3.65,2.39) {\textbf{Anode Li kim loại} ($1\text{--}3\,\mu\text{m}$)};
 
-    \draw[HustNavy, dashed, thick] (0.15,1.15) -- (0.15,3.65) -- (6.05,3.65) -- (6.05,1.15);
-    \node[font=\tiny\bfseries, text=HustNavy, fill=white, inner sep=1pt] at (3.1,3.65) {Lớp bao bọc chống ẩm / $\text{O}_2$ (Parylene/kim loại)};
-
-    % Chú thích chiều dày
-    \draw[<->, HustSlate] (6.45,0.75) -- (6.45,3.3) node[midway, right, align=left, font=\tiny] {Tổng lớp\\hoạt tính\\$<15\,\mu\text{m}$};
-  \end{tikzpicture}
-  \end{center}
-  \vspace{-1mm}
-  \begin{accentcard}[HustPurple]{LightBg}
-    \scriptsize\textbf{Công nghệ chế tạo:} Phún xạ RF (RF magnetron sputtering) trong chân không cao; tương thích hàn chảy SMT (reflow $260^\circ$C với bản không Li tự do) và tích hợp trực tiếp trên chip CMOS.
-  \end{accentcard}
-
-  \column{0.50\textwidth}
-  \begin{infobox}[HustNavy]{Đặc trưng điện hóa nổi bật}
+      \draw[HustNavy, dashed] (0.15,0.98) -- (0.15,2.95) -- (6.05,2.95) -- (6.05,0.98);
+      \node[fill=white, inner sep=1pt, text=HustNavy] at (3.1,2.95) {Lớp bao bọc chống ẩm ($<15\,\mu\text{m}$ tổng)};
+    \end{tikzpicture}
+    \end{center}
+    \vspace{-1mm}
     \scriptsize
     \begin{itemize}\setlength\itemsep{1.2pt}
-      \item \textbf{Điện phân rắn LiPON} ($\text{Li}_x\text{PO}_y\text{N}_z$): độ dẫn ion $\sim 2\times 10^{-6}\,\text{S/cm}$, dẫn điện tử cực thấp ($<10^{-14}\,\text{S/cm}$) $\Rightarrow$ \textbf{tự xả chỉ $1\text{--}3\%$/năm} (dòng rò cỡ vài nA).
-      \item \textbf{An toàn tuyệt đối:} Không dung môi lỏng, không rò rỉ/cháy nổ $\to$ lý tưởng cho cấy ghép y sinh \& thẻ thông minh.
-      \item \textbf{Tuổi thọ chu kỳ cao:} $4.000\text{--}10.000$ chu kỳ ở DoD nông ($10\text{--}50\%$), sạc tới 80\% dưới 20 phút.
+      \item \textbf{Ưu điểm:} Điện phân rắn $\text{Li}_x\text{PO}_y\text{N}_z$ dẫn điện tử $<10^{-14}\,\text{S/cm} \Rightarrow$ \textbf{tự xả chỉ $1\text{--}3\%$/năm} (nA), không cháy nổ, tích hợp SMT/trên chip, $4.000\text{--}10.000$ chu kỳ @ DoD nông.
+      \item \textbf{Hạn chế cốt tử:} Dung lượng nhỏ ($50\text{--}700\,\mu\text{Ah}$) và \textcolor{HustCrimson}{\textbf{nội trở cao ($R_{\text{int}} \approx 100\,\Omega$)}} $\to$ giới hạn dòng xung đỉnh.
+      \item \textbf{Mẫu thực tế:} \textbf{ST EFL700A39} ($3{,}9$\,V, $0{,}7$\,mAh, $I_{\max}\le 10$\,mA); Cymbet CBC050 ($50\,\mu\text{Ah}$); Ilika Stereax (tới $150^\circ$C).
     \end{itemize}
   \end{infobox}
-  \begin{infobox}[HustCrimson]{Hạn chế cốt tử \& Linh kiện thương mại}
+
+  % Cột phải: Pin Li-ion & đột phá LTO
+  \column{0.49\textwidth}
+  \begin{infobox}[HustAmber]{2. Pin Li-ion vi mô: NMC/LFP vs Đột phá LTO}
     \scriptsize
+    \renewcommand{\arraystretch}{1.18}
+    \setlength{\tabcolsep}{2.5pt}
+    \begin{tabular}{@{}lccc@{}}
+      \toprule
+      \textbf{Thông số} & \textbf{NMC (LIR2032)} & \textbf{LFP} & \textbf{LTO (SLB)} \\
+      \midrule
+      Áp danh định & $3{,}7$\,V & $3{,}2$\,V & $2{,}4$\,V ($1{,}8\text{--}2{,}8$\,V) \\
+      Năng lượng & $150\text{--}250$\,Wh/kg & $100\text{--}160$ & $60\text{--}90$\,Wh/kg \\
+      Dòng xả / ESR & $1\text{--}2$C / $<0{,}5\,\Omega$ & $3\text{--}5$C & \textbf{20C} / $0{,}2\text{--}12\,\Omega$ \\
+      Chu kỳ & $500\text{--}1.500$ & $2.000\text{--}5.000$ & \textbf{10.000--25.000} \\
+      Nhiệt độ sạc & $0\text{--}45^\circ$C & $0\text{--}50^\circ$C & \textbf{$-30\text{ đến }+60^\circ$C} \\
+      \bottomrule
+    \end{tabular}
+    \vspace{1.2mm}
     \begin{itemize}\setlength\itemsep{1.2pt}
-      \item \textbf{Dung lượng nhỏ \& Nội trở cao ($R_{\text{int}} \approx 100\,\Omega$):} Giới hạn dòng xả đỉnh, dễ sụt áp khi phát RF.
-      \item \textbf{ST EFL700A39:} $3{,}9$\,V · $0{,}7$\,mAh · $100\,\Omega$ · $I_{\text{peak}} \le 10$\,mA · dày $0{,}22$\,mm.
-      \item \textbf{Cymbet CBC050:} $3{,}8$\,V · $50\,\mu\text{Ah}$ · $5.000$ chu kỳ @ 10\% DoD.
-      \item \textbf{Ilika Stereax M50/M250:} $3{,}4\text{--}3{,}5$\,V · chịu nhiệt tới $100\text{--}150^\circ$C.
+      \item \textbf{Điểm yếu NMC/LCO:} Anode than chì ($\sim 0{,}1$\,V) phân hủy điện phân tạo \textbf{lớp SEI} $\to$ lão hóa lịch nhanh ở $>30^\circ$C (chỉ đạt $3\text{--}5$\,năm), cấm sạc $<0^\circ$C (dendrite).
+      \item \textbf{Đột phá LTO ($\text{Li}_4\text{Ti}_5\text{O}_{12}$):} Làm việc ở $1{,}55$\,V $\Rightarrow$ \textcolor{HustGreen}{\textbf{không tạo lớp SEI}}, cấu trúc \textit{zero-strain} ($<0{,}2\%$ biến dạng), chịu xung 20C như siêu tụ.
+      \item \textbf{Đại diện:} \textbf{Nichicon SLB08115L140} ($\phi 8\times 11{,}5$\,mm, $14$\,mAh/$121$\,J, ESR $0{,}2\text{--}0{,}6\,\Omega$, đỉnh $280$\,mA, $>15.000$ chu kỳ).
     \end{itemize}
   \end{infobox}
 \end{columns}
 \end{frame}
 
 % ==============================================================================
-% SLIDE 6: CÔNG NGHỆ 2 - PIN Li-ION & BIẾN THỂ LTO
+% SLIDE 5 (ND 4/15): SIÊU TỤ (EDLC/LIC) & PIN NHIÊN LIỆU VI MÔ
 % ==============================================================================
-\begin{frame}{Công nghệ 2: Pin Li-ion vi mô \& Biến thể LTO thế hệ mới}{Phần 2 · So sánh NMC / LFP / LTO cho hệ EH}
+\begin{frame}{Cực công suất \& Cực năng lượng: Siêu tụ \& Pin nhiên liệu vi mô}{Phần 2 · Công nghệ 3 \& 4}
 \begin{columns}[T,onlytextwidth]
-  \column{0.58\textwidth}
-  \renewcommand{\arraystretch}{1.24}
-  \setlength{\tabcolsep}{3pt}
-  {\scriptsize
-  \begin{tabular}{@{}p{19mm}p{19.5mm}p{18.5mm}p{21.5mm}@{}}
-    \toprule
-    \textbf{Thông số} & \textbf{NMC / LCO} & \textbf{LFP} & \textbf{LTO (SLB)} \\
-    & {\tiny (LIR2032)} & {\tiny ($\text{LiFePO}_4$)} & {\tiny ($\text{Li}_4\text{Ti}_5\text{O}_{12}$)} \\
-    \midrule
-    Điện áp định mức & $3{,}6\text{--}3{,}7$\,V & $3{,}2$\,V & $2{,}4$\,V ($1{,}8\text{--}2{,}8$\,V) \\
-    Năng lượng riêng & $150\text{--}250$\,Wh/kg & $100\text{--}160$\,Wh/kg & $60\text{--}90$\,Wh/kg \\
-    Nội trở (ESR) & $<0{,}5\,\Omega$ & $<0{,}3\,\Omega$ & $0{,}2\text{--}12\,\Omega$ \\
-    Dòng xả tối đa & $1\text{--}2$C & $3\text{--}5$C & \textbf{10C--20C} \\
-    Tuổi thọ chu kỳ & $500\text{--}1.500$ & $2.000\text{--}5.000$ & \textbf{10.000--25.000} \\
-    Tự xả ($25^\circ$C) & $2\text{--}5\%$/tháng & $1\text{--}3\%$/tháng & $<1\text{--}2\%$/tháng \\
-    Dải nhiệt độ & $0\text{--}45^\circ$C (sạc) & $0\text{--}50^\circ$C & \textbf{$-30\text{ đến }+60^\circ$C} \\
-    \bottomrule
-  \end{tabular}
-  }
-  \vspace{1.5mm}
-  \begin{accentcard}[HustAmber]{SoftAmber}
-    \scriptsize\textbf{\color{HustAmber}Linh kiện tiêu biểu cho IoT thu hoạch năng lượng:}\\
-    \textbf{Nichicon SLB08115L140 (LTO):} $\phi 8\times 11{,}5$\,mm, $14$\,mAh @ $2{,}4$\,V ($121$\,J), ESR $0{,}2\text{--}0{,}6\,\Omega$, xả đỉnh $280$\,mA (20C), nạp nhỏ giọt từ $0{,}01$C, $>15.000$ chu kỳ.
-  \end{accentcard}
-
-  \column{0.39\textwidth}
-  \begin{infobox}[HustCrimson]{Điểm yếu của Li-ion truyền thống}
+  % Cột trái: Siêu tụ EDLC & LIC
+  \column{0.49\textwidth}
+  \begin{infobox}[HustTeal]{3. Siêu tụ điện (EDLC) \& Tụ lai LIC}
     \scriptsize
-    \begin{itemize}\setlength\itemsep{1.2pt}
-      \item Anode than chì hoạt động ở $\sim 0{,}1$\,V (vs $\text{Li/Li}^+$) $\to$ phân hủy chất điện phân, hình thành \textbf{lớp SEI} tiêu thụ Li hoạt tính liên tục.
-      \item \textbf{Lão hóa lịch} ở SoC cao \& nhiệt độ $>30^\circ$C giới hạn tuổi thọ còn $3\text{--}5$\,năm.
-      \item Cấm sạc dưới $0^\circ$C do nguy cơ mạ Li kim loại (dendrite).
-    \end{itemize}
-  \end{infobox}
-  \begin{infobox}[HustGreen]{Vì sao LTO là đột phá cho EH?}
-    \scriptsize
-    \begin{itemize}\setlength\itemsep{1.2pt}
-      \item Anode $\text{Li}_4\text{Ti}_5\text{O}_{12}$ làm việc ở $1{,}55$\,V $\to$ \textbf{hầu như không tạo lớp SEI} và không bị kết tủa dendrite.
-      \item Cấu trúc ``zero-strain'' (biến dạng thể tích $<0{,}2\%$ khi xen kẽ) $\to$ tuổi thọ $>15$\,năm và chịu xung 20C như siêu tụ.
-    \end{itemize}
-  \end{infobox}
-\end{columns}
-\end{frame}
-
-% ==============================================================================
-% SLIDE 7: CÔNG NGHỆ 3 - SIÊU TỤ ĐIỆN (EDLC & LIC)
-% ==============================================================================
-\begin{frame}{Công nghệ 3: Siêu tụ điện (EDLC) \& Tụ lai Lithium-ion (LIC)}{Phần 2 · Lưu trữ tĩnh điện lớp kép}
-\begin{columns}[T,onlytextwidth]
-  \column{0.50\textwidth}
-  \begin{infobox}[HustTeal]{Nguyên lý lớp kép điện hóa (EDLC)}
-    \footnotesize
-    \begin{itemize}\setlength\itemsep{1.8pt}
-      \item Tích trữ điện tích thuần túy vật lý tại mặt phân cách điện cực carbon xốp ($A \approx 1.000\text{--}2.000\,\text{m}^2/\text{g}$) và chất điện phân hữu cơ (lớp Helmholtz $d \approx 0{,}5\text{--}1$\,nm):
+    \setlength{\abovedisplayskip}{2.5pt}
+    \setlength{\belowdisplayskip}{2.5pt}
+    \begin{itemize}\setlength\itemsep{1.3pt}
+      \item \textbf{Cơ chế vật lý:} Tích điện tĩnh tại lớp kép Helmholtz ($d \approx 0{,}5\text{--}1$\,nm) trên carbon xốp ($1.000\text{--}2.000\,\text{m}^2/\text{g}$):
       \[
-        C = \frac{\varepsilon_0 \varepsilon_r A}{d}, \qquad E_{\text{use}} = \frac{1}{2} C \left(V_{\max}^2 - V_{\min}^2\right)
+        C = \frac{\varepsilon_0 \varepsilon_r A}{d}, \qquad E_{\text{use}} = \frac{1}{2} C\left(V_{\max}^2 - V_{\min}^2\right)
       \]
-      \item Không có phản ứng oxy hóa--khử khối $\Rightarrow$ \textbf{$\ge 500.000$ chu kỳ}, tốc độ nạp/xả tức thời (ESR chỉ $36\text{--}200\,\text{m}\Omega$).
-      \item Hoạt động tin cậy từ $-40^\circ$C đến $+65^\circ$C.
+      \item \textbf{Ưu điểm:} $\ge 500.000$ chu kỳ, ESR cực thấp ($36\text{--}200\,\text{m}\Omega$), hoạt động tin cậy từ $-40^\circ$C đến $+65^\circ$C.
+      \item \textbf{3 thách thức lớn cho EH:} (1) \textcolor{HustCrimson}{\textbf{Tự xả cao}} ($1\text{--}15\,\mu\text{A}$ tỉ lệ theo $C$); (2) Điện áp tụt tuyến tính khi xả (lấy $75\%$ năng lượng thì áp tụt còn $0{,}5 V_{\max} \to$ cần buck--boost); (3) Khởi động lạnh (cold-start) chậm từ $0$\,V.
+      \item \textbf{Xu hướng LIC:} Ghép 1 cực EDLC + 1 cực xen kẽ Li $\to$ nâng áp $3{,}8$\,V, tăng năng lượng $3\text{--}4\times$ ($15\text{--}30$\,Wh/kg).
+      \item \textbf{Mẫu thực tế:} Eaton HV0810 ($1$\,F/$2{,}7$\,V, $200\,\text{m}\Omega$, $10\,\mu\text{A}$); CAP-XX GW209 ($0{,}1$\,F/$5{,}5$\,V, $36\text{--}130\,\text{m}\Omega$, $<1\,\mu\text{A}$).
     \end{itemize}
   \end{infobox}
-  \begin{accentcard}[HustNavy]{SoftBlue}
-    \footnotesize\textbf{\color{HustNavy}Tụ lai LIC (Lithium-Ion Capacitor):}\\
-    Ghép 1 cực EDLC + 1 cực xen kẽ Li $\to$ nâng áp lên $3{,}8$\,V, tăng năng lượng riêng $3\text{--}4\times$ ($15\text{--}30$\,Wh/kg) và giảm dòng rò đáng kể so với EDLC.
-  \end{accentcard}
 
-  \column{0.47\textwidth}
-  \begin{infobox}[HustCrimson]{Ba thách thức cốt lõi khi dùng cho EH}
-    \footnotesize
-    \begin{enumerate}\setlength\itemsep{2pt}
-      \item \textbf{Tự xả cao ($10\text{--}30\%$/ngày):} Dòng rò $1\text{--}15\,\mu\text{A}$ tỉ lệ với điện dung $C$, có thể ``ăn sạch'' công suất thu hoạch mức $\mu$W.
-      \item \textbf{Điện áp giảm tuyến tính theo xả:} Để lấy được $75\%$ năng lượng, áp tụt từ $V_{\max} \to 0{,}5 V_{\max}$ $\Rightarrow$ bắt buộc có mạch \textbf{buck--boost} làm tăng tổn hao.
-      \item \textbf{Khởi động lạnh (Cold-start):} Khi tụ rỗng ($V=0$), phải nạp lâu qua ngưỡng $V_{\min}$ trước khi MCU khởi chạy.
-    \end{enumerate}
-  \end{infobox}
-  \vspace{-0.5mm}
-  {\scriptsize
-  \renewcommand{\arraystretch}{1.15}
-  \begin{tabular}{@{}lccc@{}}
-    \toprule
-    \textbf{Linh kiện EDLC} & $C$ / $V_{\max}$ & \textbf{ESR} & $I_{\text{leak}}$ \\
-    \midrule
-    Eaton KR-5R5H105 & $1{,}0$\,F / $5{,}5$\,V & $30\,\Omega$ & Thấp (RTC) \\
-    Eaton HV0810 & $1{,}0$\,F / $2{,}7$\,V & $200\,\text{m}\Omega$ & $10\,\mu\text{A}$ (72\,h) \\
-    CAP-XX GW209 & $0{,}1$\,F / $5{,}5$\,V & $36\text{--}130\,\text{m}\Omega$ & $<1\,\mu\text{A}$ (120\,h) \\
-    \bottomrule
-  \end{tabular}
-  }
-\end{columns}
-\end{frame}
-
-% ==============================================================================
-% SLIDE 8: CÔNG NGHỆ 4 - PIN NHIÊN LIỆU VI MÔ
-% ==============================================================================
-\begin{frame}{Công nghệ 4: Pin nhiên liệu vi mô ($\mu$-Fuel Cells)}{Phần 2 · Phân loại, bản chất và giới hạn tích hợp EH}
-\begin{columns}[T,onlytextwidth]
-  \column{0.55\textwidth}
-  \begin{accentcard}[HustCrimson]{SoftRed}
-    \footnotesize\textbf{\color{HustCrimson}Điểm phân biệt bản chất kỹ thuật:}\\
-    Pin nhiên liệu là \textbf{bộ biến đổi hóa--điện hệ mở}, \textbf{không thuận nghịch} (không thể nạp ngược từ PV/TEG/rung). Dung lượng tỷ lệ với bình nhiên liệu, công suất tỷ lệ với diện tích màng trao đổi proton (MEA).
-  \end{accentcard}
-
-  \vspace{1mm}
-  \renewcommand{\arraystretch}{1.25}
-  \setlength{\tabcolsep}{3.5pt}
-  {\scriptsize
-  \begin{tabular}{@{}p{18mm}p{20mm}p{35mm}@{}}
-    \toprule
-    \textbf{Biến thể} & \textbf{Nhiên liệu} & \textbf{Đặc trưng \& Ứng dụng IoT} \\
-    \midrule
-    \textbf{$\mu$-DMFC} & Methanol lỏng ($\text{CH}_3\text{OH}$) & Mật độ năng lượng rất cao ($300\text{--}1.500$\,Wh/kg), cấp nguồn dài hạn nơi không có ánh sáng/rung. \\
-    \textbf{$\mu$-PEMFC} & Khí Hydro ($\text{H}_2$) & Đáp ứng nhanh, công suất riêng cao hơn DMFC ($50\text{--}200\,\text{mW/cm}^2$), nhưng lưu trữ $\text{H}_2$ phức tạp. \\
-    \textbf{Biofuel Cell} (GFC / MFC) & Glucose máu / hữu cơ đất & Hoạt động như \textit{nguồn thu hoạch sinh hóa} cho cảm biến cấy ghép và nông nghiệp tự chủ [A, Ch.\,9]. \\
-    \bottomrule
-  \end{tabular}
-  }
-
-  \column{0.42\textwidth}
-  \begin{infobox}[HustNavy]{Thách thức khi thu nhỏ ($\mu$-scale)}
-    \footnotesize
-    \begin{itemize}\setlength\itemsep{2pt}
-      \item \textbf{Điện áp đơn cell thấp ($0{,}3\text{--}0{,}8$\,V):} Phải ghép nối tiếp hoặc dùng DC--DC boost khởi động điện áp thấp.
-      \item \textbf{Thẩm thấu nhiên liệu (Crossover):} Methanol thấm qua màng Nafion sang cathode $\to$ tụt áp hở mạch và thất thoát nhiên liệu (tương đương ``tự xả'').
-      \item \textbf{Suy giảm xúc tác \& quản lý nước:} Kết tụ hạt Pt/Pt-Ru, ngập úng hoặc khô màng vi kênh làm giảm tuổi thọ xuống vài trăm đến vài nghìn giờ.
-      \item \textbf{Cần đệm xung công suất:} Giới hạn truyền khối nên vẫn phải ghép song song siêu tụ để cấp xung phát RF.
+  % Cột phải: Pin nhiên liệu vi mô
+  \column{0.48\textwidth}
+  \begin{infobox}[HustCrimson]{4. Pin nhiên liệu vi mô ($\mu$-DMFC / $\mu$-PEMFC / Biofuel)}
+    \scriptsize
+    \begin{accentcard}[HustCrimson]{SoftRed}
+      \textbf{Bản chất kỹ thuật:} Là \textbf{bộ biến đổi hóa--điện hệ mở, không thuận nghịch} (không thể nạp ngược từ PV/rung/TEG). Dung lượng tỉ lệ với bình nhiên liệu, công suất tỉ lệ diện tích màng MEA.
+    \end{accentcard}
+    \begin{itemize}\setlength\itemsep{1.4pt}
+      \item \textbf{$\mu$-DMFC (Methanol lỏng):} Năng lượng riêng vượt trội ($300\text{--}1.500$\,Wh/kg), thích hợp nơi không có ánh sáng/rung nhưng cần cấp nguồn dài ngày.
+      \item \textbf{$\mu$-PEMFC (Khí $\text{H}_2$):} Đáp ứng nhanh hơn ($50\text{--}200\,\text{mW/cm}^2$), nhưng lưu trữ $\text{H}_2$ vi mô phức tạp.
+      \item \textbf{Biofuel Cell (GFC / MFC):} Khai thác glucose máu hoặc hữu cơ đất $\to$ đóng vai trò nguồn thu sinh hóa cho cấy ghép y sinh \& nông nghiệp [A, Ch.\,9].
+      \item \textbf{Rào cản thu nhỏ:} Áp đơn cell thấp ($0{,}3\text{--}0{,}8$\,V, cần boost), thẩm thấu methanol (\textit{crossover}), suy giảm xúc tác Pt-Ru và giới hạn truyền khối $\to$ vẫn cần siêu tụ đệm xung RF.
     \end{itemize}
   \end{infobox}
 \end{columns}
 \end{frame}
 
 % ==============================================================================
-% SLIDE 9: BẢNG SO SÁNH TỔNG HỢP 4 CÔNG NGHỆ
+% SLIDE 6 (ND 5/15): BẢNG SO SÁNH TỔNG HỢP 4 CÔNG NGHỆ
 % ==============================================================================
 \begin{frame}{Bảng tổng hợp định lượng 4 công nghệ lưu trữ cho hệ EH}{Phần 2 · Đối chiếu đa tiêu chí}
 \vspace{-0.5mm}
@@ -545,16 +410,15 @@
 \end{frame}
 
 % ==============================================================================
-% SLIDE 10: MÔ HÌNH TỰ XẢ & PHÂN BỐ LẠI ĐIỆN TÍCH (ZUBIETA-BONERT & RICKETTS)
+% SLIDE 7 (ND 6/15): MÔ HÌNH TỰ XẢ & PHÂN BỐ LẠI ĐIỆN TÍCH
 % ==============================================================================
-\begin{frame}{Mô hình tự xả \& phân bố lại điện tích}{Phần 3 · Mô hình mạch 3 nhánh và động học điện hóa}
+\begin{frame}{Mô hình tự xả \& phân bố lại điện tích}{Phần 3 · Mạch 3 nhánh Zubieta--Bonert \& Ricketts--Ton-That}
 \begin{columns}[T,onlytextwidth]
   \column{0.52\textwidth}
   \textbf{\footnotesize Mạch tương đương 3 nhánh Zubieta--Bonert (2000)}
   \vspace{1mm}
   \begin{center}
   \begin{tikzpicture}[scale=0.82, every node/.style={font=\scriptsize}]
-    % Đường rail trên và dưới
     \coordinate (in_t) at (0,3.2);
     \coordinate (in_b) at (0,0);
     \draw[thick, HustNavy] (in_t) -- (7.4,3.2);
@@ -563,8 +427,7 @@
     \fill[HustNavy] (in_b) circle (1.8pt) node[left] {$-$};
     \node[left, text=HustNavy, font=\scriptsize\bfseries] at (-0.1,1.6) {$V_{\text{term}}$};
 
-    % Helper macro style cho nhánh R-C
-    % Nhánh 1: Immediate (R1, C0 + kv*V)
+    % Nhánh 1
     \draw[thick, HustTeal] (1.2,3.2) -- (1.2,2.6);
     \draw[thick, HustTeal, fill=SoftTeal] (0.95,2.6) rectangle (1.45,1.85);
     \node[right, font=\tiny, text=HustTeal] at (1.48,2.22) {$R_1$};
@@ -576,7 +439,7 @@
     \draw[thick, HustTeal] (1.2,1.00) -- (1.2,0);
     \node[below, font=\tiny\bfseries, text=HustTeal, align=center] at (1.2,-0.1) {Tức thời\\($\tau_1 \sim \text{ms--s}$)};
 
-    % Nhánh 2: Delayed (R2, C2)
+    % Nhánh 2
     \draw[thick, HustNavy] (3.4,3.2) -- (3.4,2.6);
     \draw[thick, HustNavy, fill=SoftBlue] (3.15,2.6) rectangle (3.65,1.85);
     \node[right, font=\tiny] at (3.68,2.22) {$R_2$};
@@ -587,7 +450,7 @@
     \draw[thick, HustNavy] (3.4,1.00) -- (3.4,0);
     \node[below, font=\tiny\bfseries, text=HustNavy, align=center] at (3.4,-0.1) {Trễ\\($\tau_2 \sim \text{phút}$)};
 
-    % Nhánh 3: Long-term (R3, C3)
+    % Nhánh 3
     \draw[thick, HustPurple] (5.4,3.2) -- (5.4,2.6);
     \draw[thick, HustPurple, fill=LightBg] (5.15,2.6) rectangle (5.65,1.85);
     \node[right, font=\tiny, text=HustPurple] at (5.68,2.22) {$R_3$};
@@ -598,7 +461,7 @@
     \draw[thick, HustPurple] (5.4,1.00) -- (5.4,0);
     \node[below, font=\tiny\bfseries, text=HustPurple, align=center] at (5.4,-0.1) {Dài hạn\\($\tau_3 \sim \text{giờ}$)};
 
-    % Nhánh 4: Leakage Rp
+    % Nhánh 4
     \draw[thick, HustCrimson] (7.4,3.2) -- (7.4,2.2);
     \draw[thick, HustCrimson, fill=SoftRed] (7.15,2.2) rectangle (7.65,1.0);
     \node[right, font=\tiny\bfseries, text=HustCrimson] at (7.68,1.6) {$R_p$};
@@ -642,9 +505,9 @@
 \end{frame}
 
 % ==============================================================================
-% SLIDE 11: KẾT QUẢ MÔ PHỎNG TỰ XẢ 72 GIỜ
+% SLIDE 8 (ND 7/15): KẾT QUẢ MÔ PHỎNG TỰ XẢ 72 GIỜ
 % ==============================================================================
-\begin{frame}{Mô phỏng tự xả 72 giờ \& Tác động tới vận hành ENO}{Phần 3 · So sánh định lượng EDLC, Li-ion và Pin màng mỏng}
+\begin{frame}{Mô phỏng tự xả 72 giờ \& Tác động tới vận hành ENO}{Phần 3 · So sánh định lượng EDLC, Li-ion và LiPON}
 \centering
 \includegraphics[width=0.88\textwidth,height=47mm,keepaspectratio]{figures/fig2_self_discharge.pdf}
 \vspace{0.5mm}
@@ -665,9 +528,9 @@
 \end{frame}
 
 % ==============================================================================
-% SLIDE 12: MÔ HÌNH TUỔI THỌ CHU KỲ & LÃO HÓA LỊCH
+% SLIDE 9 (ND 8/15): MÔ HÌNH TUỔI THỌ CHU KỲ & LÃO HÓA LỊCH
 % ==============================================================================
-\begin{frame}{Mô hình tuổi thọ chu kỳ \& lão hóa lịch}{Phần 4 · Dự báo vòng đời 10 năm cho hệ không bảo trì}
+\begin{frame}{Mô hình tuổi thọ chu kỳ \& lão hóa lịch}{Phần 4 · Dự báo vòng đời 10 năm không bảo trì}
 \begin{columns}[T,onlytextwidth]
   \column{0.48\textwidth}
   \begin{infobox}[HustCrimson]{Pin điện hóa (Li-ion / LiPON / LTO)}
@@ -712,7 +575,7 @@
 \end{frame}
 
 % ==============================================================================
-% SLIDE 13: KẾT QUẢ MÔ PHỎNG TUỔI THỌ CHU KỲ & LÃO HÓA LỊCH
+% SLIDE 10 (ND 9/15): KẾT QUẢ MÔ PHỎNG TUỔI THỌ CHU KỲ & LÃO HÓA LỊCH
 % ==============================================================================
 \begin{frame}{Mô phỏng tuổi thọ chu kỳ \& lão hóa lịch}{Phần 4 · Điều kiện nhiệt độ Việt Nam (25--35$^\circ$C)}
 \centering
@@ -735,7 +598,7 @@
 \end{frame}
 
 % ==============================================================================
-% SLIDE 14: BÀI TOÁN THIẾT KẾ CỤ THỂ & NGÂN SÁCH NĂNG LƯỢNG
+% SLIDE 11 (ND 10/15): BÀI TOÁN THIẾT KẾ CỤ THỂ & NGÂN SÁCH NĂNG LƯỢNG
 % ==============================================================================
 \begin{frame}{Tải cụ thể: Nút cảm biến IAQ LoRaWAN}{Phần 5 · Hồ sơ tải \& ngân sách năng lượng ENO}
 \begin{columns}[T,onlytextwidth]
@@ -760,7 +623,7 @@
   }
   \vspace{1.5mm}
   \begin{accentcard}[HustNavy]{SoftBlue}
-    \scriptsize\textbf{Nguồn số liệu \& giả thiết:} SX1262 (sleep $0{,}6\,\mu\text{A}$, TX $28$\,mA @ +14\,dBm), nRF52840/STM32L0 ($1{,}2\,\mu\text{A}$), SHT40 ($0{,}2\,\mu\text{A}$), PMIC \textbf{TI BQ25570} ($I_Q = 488$\,nA, $\eta_{\text{MPPT}}=80\%$, $\eta_{\text{buck}}=88\%$). Môi trường văn phòng VN ($25\text{--}35^\circ$C), mục tiêu \textbf{10 năm không bảo trì}.
+    \scriptsize\textbf{Nguồn số liệu \& giả thiết:} SX1262 (sleep $0{,}6\,\mu\text{A}$, TX $28$\,mA @ +14\,dBm), nRF52840/STM32L0 ($1{,}2\,\mu\text{A}$), SHT40 ($0{,}2\,\mu\text{A}$), PMIC \textbf{TI BQ25570} ($I_Q = 488$\,nA, $\eta_{\text{MPPT}}=80\%$, $\eta_{\text{buck}}=88\%$). Văn phòng VN ($25\text{--}35^\circ$C), mục tiêu \textbf{10 năm không bảo trì}.
   \end{accentcard}
 
   \column{0.45\textwidth}
@@ -785,10 +648,9 @@
 \end{frame}
 
 % ==============================================================================
-% SLIDE 15: KIẾN TRÚC HỆ THỐNG & SÀNG LỌC 5 PHƯƠNG ÁN
+% SLIDE 12 (ND 11/15): KIẾN TRÚC HỆ THỐNG & SÀNG LỌC 5 PHƯƠNG ÁN
 % ==============================================================================
 \begin{frame}{Kiến trúc PMIC -- Lưu trữ \& Sàng lọc 5 phương án ứng viên}{Phần 5 · Thiết kế phần cứng và phân tích sơ bộ}
-% Sơ đồ mạch khối kiến trúc PMIC BQ25570 + Hệ Lai (HESS)
 \begin{center}
 \begin{tikzpicture}[
   node distance=5mm,
@@ -813,9 +675,9 @@
 
 \vspace{0.5mm}
 \renewcommand{\arraystretch}{1.22}
-\setlength{\tabcolsep}{3.5pt}
+\setlength{\tabcolsep}{3.2pt}
 {\scriptsize
-\begin{tabular}{@{}p{32mm}p{19.5mm}p{21.5mm}p{51mm}@{}}
+\begin{tabular}{@{}p{32mm}p{19mm}p{21mm}p{51mm}@{}}
   \toprule
   \textbf{Phương án ứng viên} & \textbf{Năng lượng} & \textbf{ESR / $I_{\text{leak}}$} & \textbf{Đánh giá sơ bộ theo ràng buộc (R1)--(R3)} \\
   \midrule
@@ -833,7 +695,7 @@
 \end{frame}
 
 % ==============================================================================
-% SLIDE 16: MÔ PHỎNG 1 - KIỂM CHỨNG ENO 7 NGÀY (62 GIỜ TỐI CUỐI TUẦN)
+% SLIDE 13 (ND 12/15): MÔ PHỎNG 1 - KIỂM CHỨNG ENO 7 NGÀY
 % ==============================================================================
 \begin{frame}{Mô phỏng 1: Kiểm chứng ENO 7 ngày qua 62 giờ tối cuối tuần}{Phần 5 · Mô phỏng số theo thời gian (168 giờ)}
 \centering
@@ -856,7 +718,7 @@
 \end{frame}
 
 % ==============================================================================
-% SLIDE 17: MÔ PHỎNG 2 - QUÁ ĐỘ XUNG PHÁT LORA 28 mA & HIỆU ỨNG ESR
+% SLIDE 14 (ND 13/15): MÔ PHỎNG 2 - QUÁ ĐỘ XUNG PHÁT LORA 28 mA & HIỆU ỨNG ESR
 % ==============================================================================
 \begin{frame}{Mô phỏng 2: Quá độ xung LoRa 28\,mA \& Hiệu ứng ESR}{Phần 5 · Sụt áp tức thời \& Peak Shaving}
 \centering
@@ -879,7 +741,7 @@
 \end{frame}
 
 % ==============================================================================
-% SLIDE 18: MA TRẬN QUYẾT ĐỊNH ĐA TIÊU CHÍ & KHUYẾN NGHỊ THIẾT KẾ
+% SLIDE 15 (ND 14/15): MA TRẬN QUYẾT ĐỊNH & KHUYẾN NGHỊ THIẾT KẾ
 % ==============================================================================
 \begin{frame}{Ma trận quyết định \& Khuyến nghị thiết kế}{Phần 5 · Chấm điểm 6 tiêu chí trọng số (1--5)}
 \vspace{-0.5mm}
@@ -899,12 +761,12 @@
   \midrule
   EDLC đơn 1,0\,F (Eaton HV) & 1 & 4 & 4 & 3 & 3 & 4 & 3,05 \\
   \rowcolor{LightBg}
-  Pin màng mỏng EFL700A39 đơn & 4 & \color{HustCrimson}\textbf{1} & 4 & 5 & 4 & 3 & 3,40 \\
-  Li-ion coin LIR2032 & 5 & 5 & \color{HustCrimson}\textbf{2} & 4 & 4 & 5 & 4,05 \\
+  Pin màng mỏng EFL700A39 đơn & 4 & \textcolor{HustCrimson}{\textbf{1}} & 4 & 5 & 4 & 3 & 3,40 \\
+  Li-ion coin LIR2032 & 5 & 5 & \textcolor{HustCrimson}{\textbf{2}} & 4 & 4 & 5 & 4,05 \\
   \rowcolor{SoftTeal}
-  \textbf{Hệ Lai: 2×EFL700 + CAP-XX} & \textbf{4} & \textbf{5} & \textbf{5} & \textbf{5} & \textbf{3} & \textbf{2} & \color{HustPurple}\textbf{4,25} \\
+  \textbf{Hệ Lai: 2×EFL700 + CAP-XX} & \textbf{4} & \textbf{5} & \textbf{5} & \textbf{5} & \textbf{3} & \textbf{2} & \textcolor{HustPurple}{\textbf{4,25}} \\
   \rowcolor{SoftGreen}
-  \textbf{Pin LTO SLB08115L140} & \textbf{5} & \textbf{5} & \textbf{5} & \textbf{3} & \textbf{5} & \textbf{4} & \color{HustGreen}\textbf{4,70} \\
+  \textbf{Pin LTO SLB08115L140} & \textbf{5} & \textbf{5} & \textbf{5} & \textbf{3} & \textbf{5} & \textbf{4} & \textcolor{HustGreen}{\textbf{4,70}} \\
   \bottomrule
 \end{tabular}
 }
@@ -934,70 +796,57 @@
 \end{frame}
 
 % ==============================================================================
-% SLIDE 19: KHUNG LỰA CHỌN TỔNG QUÁT THEO ĐẶC TRƯNG TẢI
+% SLIDE 16 (ND 15/15): KHUNG LỰA CHỌN TỔNG QUÁT & KẾT LUẬN
 % ==============================================================================
-\begin{frame}{Khung hướng dẫn tổng quát chọn lưu trữ theo ứng dụng EH}{Phần 5 · Mở rộng cho các lớp bài toán IoT khác}
+\begin{frame}{Khung lựa chọn tổng quát \& Kết luận}{Tổng kết Đề tài 2}
 \vspace{-0.5mm}
-\renewcommand{\arraystretch}{1.35}
+\renewcommand{\arraystretch}{1.22}
+\setlength{\tabcolsep}{3.5pt}
 {\scriptsize
-\begin{tabular}{@{}p{30mm}p{31mm}p{32mm}p{38mm}@{}}
+\begin{tabular}{@{}p{29mm}p{31mm}p{31mm}p{37mm}@{}}
   \toprule
   \rowcolor{HustNavy}
-  \color{white}\textbf{Lớp ứng dụng} &
+  \color{white}\textbf{Lớp ứng dụng EH} &
   \color{white}\textbf{Đặc trưng nguồn \& tải} &
   \color{white}\textbf{Lưu trữ khuyến nghị} &
   \color{white}\textbf{Lý do kỹ thuật cốt lõi} \\
   \midrule
-  \textbf{Giám sát cầu (SHM) / công nghiệp khắc nghiệt} & Rung máy/cầu, biên nhiệt rộng ($-30\text{ đến }+70^\circ$C), chu kỳ nạp xả dày & \textbf{\color{HustTeal}Siêu tụ EDLC hạ áp} hoặc \textbf{Tụ lai LIC} & Chịu $>5\times 10^5$ chu kỳ và nhiệt độ cực đoan; hạ áp $V$ đảm bảo tuổi thọ $>15$\,năm. \\
+  \textbf{Cầu SHM / công nghiệp} & Rung máy/cầu, nhiệt rộng ($-30\text{ đến }+70^\circ$C) & \textcolor{HustTeal}{\textbf{EDLC hạ áp}} / \textbf{Tụ lai LIC} & Chịu $>5\times 10^5$ chu kỳ, hạ áp $V$ đạt $>15$\,năm. \\
   \rowcolor{LightBg}
-  \textbf{Cấy ghép y sinh / thẻ thông minh / wearable} & Thể tích siêu nhỏ, tải $\mu$A, yêu cầu an toàn sinh học tuyệt đối & \textbf{\color{HustPurple}Pin màng mỏng LiPON} (+ tụ gốm/siêu tụ mỏng) & Dày $<0{,}3$\,mm, không điện phân lỏng, tự xả $<3\%$/năm, tích hợp trên chip. \\
-  \textbf{Tòa nhà thông minh / nông nghiệp LoRaWAN} & PV gián đoạn nhiều ngày (cuối tuần/mưa), xung RF $20\text{--}120$\,mA & \textbf{\color{HustGreen}Pin LTO vi mô} hoặc \textbf{Hệ Lai (LiPON + EDLC)} & Cân bằng đồng thời tự chủ dài ngày, ESR thấp chịu xung và tuổi thọ $>10$\,năm. \\
+  \textbf{Y sinh / wearable siêu mỏng} & Thể tích cực nhỏ, tải $\mu$A, cần an toàn & \textcolor{HustPurple}{\textbf{Pin màng mỏng LiPON}} (+ tụ đệm) & Dày $<0{,}3$\,mm, thể rắn, tự xả $<3\%$/năm. \\
+  \textbf{Tòa nhà / nông nghiệp LoRa} & PV gián đoạn nhiều ngày, xung $20\text{--}120$\,mA & \textcolor{HustGreen}{\textbf{Pin LTO}} / \textbf{Hệ Lai (HESS)} & Cân bằng tự chủ dài ngày, ESR thấp \& $>10$\,năm. \\
   \rowcolor{LightBg}
-  \textbf{Cảm biến môi trường kín / y sinh dùng glucose} & Không có sáng/rung, cần năng lượng cực cao theo thể tích & \textbf{\color{HustCrimson}Pin nhiên liệu vi mô} ($\mu$-DMFC / Biofuel) + tụ đệm & Mật độ năng lượng vượt trội pin; tụ đệm song song lo phần xung công suất đỉnh. \\
+  \textbf{Môi trường kín / sinh học} & Không có sáng/rung, cần năng lượng cao & \textcolor{HustCrimson}{\textbf{$\mu$-Fuel Cell / Biofuel}} + tụ đệm & Mật độ năng lượng vượt trội; tụ lo xung đỉnh. \\
   \bottomrule
 \end{tabular}
 }
-\vspace{2mm}
-\begin{tcolorbox}[colback=SoftBlue, colframe=HustNavy, arc=2pt, left=3mm, right=3mm, top=1.6mm, bottom=1.6mm]
-  \footnotesize\textbf{\color{HustNavy}Nguyên tắc thiết kế 4 bước:}
-  \textbf{(1)} Lập ngân sách ENO kể cả $I_Q$ PMIC $\longrightarrow$
-  \textbf{(2)} Xác định thời gian tối cực đại ($E_{\text{req}}$) $\longrightarrow$
-  \textbf{(3)} Kiểm tra $I_{\text{leak}} \ll \bar{I}_{\text{thu}}$ và $\Delta V = I_{\text{peak}}\cdot\text{ESR}$ $\longrightarrow$
-  \textbf{(4)} Kiểm chứng tuổi thọ lịch + chu kỳ theo nhiệt độ môi trường thực tế.
-\end{tcolorbox}
-\end{frame}
 
-% ==============================================================================
-% SLIDE 20: KẾT LUẬN & XU HƯỚNG PHÁT TRIỂN
-% ==============================================================================
-\begin{frame}{Kết luận \& Xu hướng nghiên cứu}{Tổng kết Đề tài 2}
+\vspace{1.8mm}
 \begin{columns}[T,onlytextwidth]
-  \column{0.52\textwidth}
-  \begin{infobox}[HustNavy]{4 kết luận kỹ thuật chính}
-    \footnotesize
-    \begin{enumerate}\setlength\itemsep{2.5pt}
-      \item \textbf{Không có một công nghệ vạn năng:} Siêu tụ mạnh về công suất \& chu kỳ, pin màng mỏng mạnh về tự xả \& kích thước, LTO mạnh về độ bền, còn pin nhiên liệu chỉ phù hợp làm nguồn mở năng lượng cao.
-      \item \textbf{Tự xả là rủi ro thầm lặng của ENO:} Mô hình Zubieta--Bonert cho thấy dòng rò và tái phân bố điện tích siêu tụ có thể khiến nút IoT brown-out qua cuối tuần dù công suất thu dư $2{,}7\times$.
-      \item \textbf{ESR quyết định khả năng phát xung RF:} Pin màng mỏng đơn lẻ sụt $2{,}8$\,V khi phát $28$\,mA; ghép tụ đệm $100$\,mF giảm sụt áp còn $19{,}5$\,mV và cắt dòng pin $>140\times$.
-      \item \textbf{Tuổi thọ 10 năm bị giới hạn bởi lão hóa lịch:} Cần tránh NMC ở SoC cao/$>30^\circ$C; ưu tiên LTO, LiPON (DoD $<50\%$), hoặc EDLC có hạ áp (de-rating).
-    \end{enumerate}
+  \column{0.56\textwidth}
+  \begin{infobox}[HustNavy]{3 đúc kết kỹ thuật cốt lõi}
+    \scriptsize
+    \begin{itemize}\setlength\itemsep{1.2pt}
+      \item \textbf{Tự xả phá vỡ ENO thầm lặng:} EDLC 1\,F ($10\,\mu\text{A}$) sập nguồn qua 62\,h tối dù công suất thu dư $2{,}7\times$.
+      \item \textbf{ESR quyết định khả năng phát RF:} EFL700A39 đơn sụt $2{,}8$\,V; ghép CAP-XX $100$\,mF giảm còn $19{,}5$\,mV (cắt dòng pin $>140\times$).
+      \item \textbf{Lão hóa lịch giới hạn mốc 10 năm:} NMC ở $30^\circ$C chỉ đạt $4{,}4$\,năm; LTO, LiPON ($<50\%$ DoD) và EDLC hạ áp vượt xa $10$\,năm.
+    \end{itemize}
   \end{infobox}
 
-  \column{0.45\textwidth}
-  \begin{infobox}[HustTeal]{Xu hướng nghiên cứu (2024--2026)}
-    \footnotesize
-    \begin{itemize}\setlength\itemsep{2.5pt}
-      \item \textbf{Siêu tụ vi mô vật liệu 2D (MSC):} Graphene khắc laser, MXene ($\text{Ti}_3\text{C}_2\text{T}_x$) tăng mật độ năng lượng trên chip và giảm dòng rò.
-      \item \textbf{Vi pin thể rắn 3D:} Cấu trúc điện cực vi trụ 3D giúp tăng dung lượng diện tích $5\text{--}10\times$ và giảm nội trở của pin LiPON.
-      \item \textbf{Hệ lưu trữ lai tích hợp thông minh:} PMIC siêu thấp ($I_Q < 300$\,nA) tự động phân tuyến dòng sạc giữa tụ đệm và pin chính theo dự báo nguồn (AI/EWMA).
-      \item \textbf{Lưu trữ bền vững:} Tụ/pin không Cobalt, vật liệu phân hủy sinh học phù hợp Quy định Pin EU 2023.
+  \column{0.41\textwidth}
+  \begin{infobox}[HustTeal]{Xu hướng phát triển (2024--2026)}
+    \scriptsize
+    \begin{itemize}\setlength\itemsep{1.2pt}
+      \item \textbf{MSC vật liệu 2D (Graphene/MXene):} Tăng mật độ năng lượng trên chip, giảm rò.
+      \item \textbf{Vi pin thể rắn 3D:} Giảm nội trở và tăng dung lượng diện tích $5\text{--}10\times$.
+      \item \textbf{Đồng thiết kế PMIC ($I_Q<300$\,nA) + AI/EWMA:} Phân tuyến dòng thông minh cho hệ lai.
     \end{itemize}
   \end{infobox}
 \end{columns}
 \end{frame}
 
 % ==============================================================================
-% SLIDE 21: TÀI LIỆU THAM KHẢO
+% SLIDE 17: TÀI LIỆU THAM KHẢO & CẢM ƠN
 % ==============================================================================
 \begin{frame}{Tài liệu tham khảo}{Trích dẫn chuẩn IEEE}
 \vspace{-1mm}
@@ -1015,8 +864,8 @@
 }
 \vspace{2mm}
 \begin{center}
-  \begin{tcolorbox}[width=0.72\textwidth, colback=HustNavy, colframe=HustTeal, arc=2pt, halign=center, top=2.2mm, bottom=2.2mm]
-    \small\color{white}\textbf{Xin cảm ơn Cô và các bạn đã lắng nghe!}\\[1.8mm]
+  \begin{tcolorbox}[width=0.74\textwidth, colback=HustNavy, colframe=HustTeal, arc=2pt, halign=center, top=2.2mm, bottom=2.2mm]
+    \small\color{white}\textbf{Nhóm 7 xin cảm ơn Cô và các bạn đã lắng nghe!}\\[1.8mm]
     \scriptsize\color{white!80!cyan}Mã nguồn mô phỏng Python (\texttt{storage\_simulation.py}) và file số liệu được nộp kèm theo báo cáo.
   \end{tcolorbox}
 \end{center}

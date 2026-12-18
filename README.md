@@ -6,8 +6,8 @@
 
 ## Cấu trúc thư mục
 
-- `slides/main.tex` — Mã nguồn LaTeX Beamer (tỉ lệ 16:9, 21 slide, dùng font Noto Sans hỗ trợ tiếng Việt đầy đủ).
-- `slides/main.pdf` — File slide PDF đã biên dịch sẵn, kiểm tra trực quan toàn bộ 21 trang.
+- `slides/main.tex` — Mã nguồn LaTeX Beamer (tỉ lệ 16:9, 15 slide nội dung + trang bìa + tài liệu tham khảo = 17 slide tổng cộng, dùng font Noto Sans hỗ trợ tiếng Việt đầy đủ).
+- `slides/main.pdf` — File slide PDF đã biên dịch sẵn, kiểm tra trực quan toàn bộ 17 trang.
 - `slides/figures/` — 5 biểu đồ vector PDF chất lượng cao xuất trực tiếp từ mô phỏng Python:
   - `fig1_ragone.pdf`: Biểu đồ Ragone định lượng các công nghệ lưu trữ & bộ thu hoạch năng lượng.
   - `fig2_self_discharge.pdf`: Mô phỏng tự xả 72 giờ theo mô hình 3 nhánh Zubieta–Bonert & Ricketts–Ton-That.
